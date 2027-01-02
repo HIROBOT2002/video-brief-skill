@@ -1,6 +1,5 @@
 # 临时产物与运行输出
 output/
-outputs/
 .content-digest/
 __pycache__/
 *.pyc
