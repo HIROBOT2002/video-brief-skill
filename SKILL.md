@@ -107,9 +107,10 @@ python scripts/download.py --url "CONTENT_URL" --output "$WORK"
 # 方式 A：展开 + 并发准备一条命令（--order asc|desc，--limit N 只取排序后的前 N 个）
 python scripts/batch_prepare.py --url "CONTENT_URL" --workers 3
 
-# 方式 B：先展开保存（可先看列表、让用户确认规模），再并发准备
-python scripts/expand_links.py --url "CONTENT_URL" > links.json
-python scripts/batch_prepare.py --links links.json --workers 3
+# 方式 B：先展开保存到临时目录（可先看列表、让用户确认规模），再并发准备
+mkdir -p .content-digest
+python scripts/expand_links.py --url "CONTENT_URL" > .content-digest/links.json
+python scripts/batch_prepare.py --links .content-digest/links.json --workers 3
 ```
 
 `expand_links.py` 输出 JSON：
@@ -432,6 +433,10 @@ python scripts/note_path.py --info-json "$WORK/BV1xx411c7BF_p1.info.json" --base
 ```bash
 rm -rf "$WORK"   # 先确认 $WORK 确为 .content-digest/ 下的临时目录
 ```
+
+- **临时文件一律放在 `.content-digest/` 下**：脚本重定向输出（如 `expand_links.py > .content-digest/links.json`）、筛选后的子集清单（如 `.content-digest/links7.json`）、重定向产生的 `*.err` 等中间产物都写进该目录；**禁止在工作目录根下创建任何中间文件**（含隐藏文件、临时 JSON / 清单 / 错误输出）。
+- 清理时除了 `rm -rf "$WORK"`，还要确认没有遗留的中间文件：如 `.content-digest/links.json`、`*.err`，以及误写在根目录的 `links.json` 等，一并删除；交付完成后 `.content-digest/` 整个目录都不应留下。
+- **交付前自查**：工作目录根下不应出现脚本重定向产生的隐藏文件或 JSON 临时文件。
 
 用户明确说要保留素材（音频、帧、图片、字幕原文件）时不要删。保存到 `<UP 主或作者>/` 下的知识笔记文件不是临时产物，永远不删；作品灵感笔记及其同名文件夹（`<作品名>-<作者/导演>/` 或用户指定目录）同样是交付物 / 工作底稿，清理前先确认用户是否需要保留。
 

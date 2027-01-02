@@ -96,10 +96,11 @@ python scripts/expand_links.py --url "https://space.bilibili.com/<mid>/lists/<id
 ```bash
 # 直接接聚合链接（内部先调 expand_links；--order / --limit 透传）
 python scripts/batch_prepare.py --url "https://space.bilibili.com/<mid>/lists/<id>?type=season" --workers 3
-# 或接 expand_links.py 的输出（文件，或 --links - 从 stdin 读）
-python scripts/expand_links.py --url "..." > links.json && python scripts/batch_prepare.py --links links.json
+# 或接 expand_links.py 的输出（文件，或 --links - 从 stdin 读）；输出写入临时目录
+mkdir -p .content-digest
+python scripts/expand_links.py --url "..." > .content-digest/links.json && python scripts/batch_prepare.py --links .content-digest/links.json
 # 只抓字幕给 verdict，不下载音频
-python scripts/batch_prepare.py --links links.json --skip-audio
+python scripts/batch_prepare.py --links .content-digest/links.json --skip-audio
 ```
 
 - 工作目录：`<work-root>/<bvid>/`（`--work-root` 默认 `.content-digest`）；输入按 `bvid` 去重，非 B站链接跳过并记入 `warnings[]`。

@@ -195,7 +195,7 @@ python scripts/expand_links.py --url "https://space.bilibili.com/<mid>/lists/<id
 
 # B2 Batch prep: expand → subtitles / text / audio → transcribe_jobs (--workers default 3, max 8)
 python scripts/batch_prepare.py --url "https://space.bilibili.com/<mid>/lists/<id>?type=season" --limit 5
-#     or feed the expand_links.py output: python scripts/batch_prepare.py --links links.json
+#     or feed the expand_links.py output: python scripts/batch_prepare.py --links .content-digest/links.json
 
 # B2b (optional) If the upload list is risk-controlled: import Bilibili cookies → verify login → probe the uploader-list API (defaults to assets/cookies/bilibili.txt; --login for QR export)
 python scripts/login_check.py --cookies "cookies.txt" --test-space 517327498

@@ -195,7 +195,7 @@ python scripts/expand_links.py --url "https://space.bilibili.com/<mid>/lists/<id
 
 # B2 批量并发准备：展开 → 抓字幕 / 提取文本 / 下载音频 → transcribe_jobs（--workers 默认 3，上限 8）
 python scripts/batch_prepare.py --url "https://space.bilibili.com/<mid>/lists/<id>?type=season" --limit 5
-#     也可接 expand_links.py 的输出：python scripts/batch_prepare.py --links links.json
+#     也可接 expand_links.py 的输出：python scripts/batch_prepare.py --links .content-digest/links.json
 
 # B2b（可选）投稿列表被风控时：导入 B站 cookies → 校验登录态 → 实测投稿列表接口（默认读 assets/cookies/bilibili.txt；--login 自动扫码导出）
 python scripts/login_check.py --cookies "cookies.txt" --test-space 517327498
